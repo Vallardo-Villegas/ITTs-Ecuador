@@ -181,5 +181,24 @@ document.addEventListener('mouseout',function(e){var t=e.target.closest&&e.targe
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-p]');if(t&&!mode)open_(t.getAttribute('data-p'))});
 $('back').addEventListener('click',close_);if(tap){$('cap').textContent='ITT · % del total nacional. Toca una provincia para ver sus cantones.'}
 </script>
+ <div id="visitor-counter" style="text-align:center; padding:15px; font-size:14px; color:#666;">
+  <strong>Visitas registradas</strong>
+</div>
+
+<script>
+(function () {
+  var t = setInterval(function () {
+    if (window.goatcounter && window.goatcounter.visit_count) {
+      clearInterval(t);
+      window.goatcounter.visit_count({
+        append: '#visitor-counter',
+        path: 'TOTAL',
+        no_branding: true,
+        type: 'html'
+      });
+    }
+  }, 100);
+})();
+</script>
 </body>
 </html>
